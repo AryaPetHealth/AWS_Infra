@@ -44,10 +44,20 @@ resource "aws_iam_role_policy" "app_permissions" {
         Resource = "*"
       },
       {
-        Sid      = "DocumentsBucket"
-        Effect   = "Allow"
-        Action   = ["s3:GetObject", "s3:PutObject"]
+        Sid    = "DocumentsBucket"
+        Effect = "Allow"
+        # Delete: the worker deletes each upload as soon as it has read it (the app
+        # keeps originals on the phone). The bucket is versioned, so removing the file
+        # for real means deleting its versions, not just adding a delete marker.
+        Action   = ["s3:GetObject", "s3:PutObject", "s3:DeleteObject", "s3:DeleteObjectVersion"]
         Resource = "${var.documents_bucket_arn}/*"
+      },
+      {
+        # Listing an upload's versions so each one can be deleted.
+        Sid      = "DocumentsBucketVersions"
+        Effect   = "Allow"
+        Action   = ["s3:ListBucketVersions"]
+        Resource = var.documents_bucket_arn
       },
       {
         Sid      = "ProcessingQueue"
