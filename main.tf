@@ -116,3 +116,11 @@ module "compute" {
     COGNITO_APP_CLIENT_ID     = module.cognito.user_pool_client_id
   }
 }
+
+module "cdn" {
+  source = "./modules/cdn"
+
+  project_name  = var.project_name
+  environment   = var.environment
+  origin_domain = module.compute.environment_cname
+}

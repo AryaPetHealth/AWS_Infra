@@ -38,3 +38,8 @@ output "github_actions_role_arn" {
   description = "Set this as the AWS_ROLE_ARN repo variable in GitHub Actions"
   value       = local.github_actions_role_arn
 }
+
+output "api_https_url" {
+  description = "The API over HTTPS (CloudFront). Use this as the app's apiBaseUrl."
+  value       = module.cdn.https_url
+}

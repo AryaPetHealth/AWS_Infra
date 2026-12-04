@@ -86,11 +86,3 @@ resource "aws_cloudfront_distribution" "api" {
 
   tags = { Name = "${var.project_name}-${var.environment}-api-cdn" }
 }
-
-module "cdn" {
-  source = "./modules/cdn"
-
-  project_name  = var.project_name
-  environment   = var.environment
-  origin_domain = module.compute.environment_cname
-}
