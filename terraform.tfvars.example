@@ -24,16 +24,15 @@ cognito_callback_urls = ["arya://callback"]
 cognito_logout_urls   = ["arya://logout"]
 
 # --- SNS / APNs ---
-# enable_apns          = true
-# apns_signing_key     = <<-EOT
-#   -----BEGIN PRIVATE KEY-----
-#   ...
-#   -----END PRIVATE KEY-----
-# EOT
-# apns_signing_key_id  = "XXXXXXXXXX"
-# apns_team_id         = "ABCDE12345"
-# apns_bundle_id       = "com.example.arya"
-# apns_sandbox         = false
+# On by default (see variables.tf). The .p8 key goes in Secrets Manager, not here:
+#   aws secretsmanager create-secret --region ap-south-1 \
+#     --name arya/apns-signing-key --secret-string file://AuthKey_XXXXXXXXXX.p8
+# enable_apns             = true
+# apns_signing_key_secret = "arya/apns-signing-key"
+# apns_signing_key_id     = "XXXXXXXXXX"
+# apns_team_id            = "ABCDE12345"
+# apns_bundle_id          = "com.example.arya"
+# apns_sandbox            = false
 
 # --- S3 ---
 documents_bucket_name = "arya-prod-documents-CHANGE-ME"

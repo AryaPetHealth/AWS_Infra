@@ -60,6 +60,13 @@ module "cognito" {
   logout_urls   = var.cognito_logout_urls
 }
 
+# The APNs .p8 key, put in Secrets Manager by hand (see variables.tf). Read here
+# only to hand to SNS; it also ends up in the (encrypted) Terraform state.
+data "aws_secretsmanager_secret_version" "apns_signing_key" {
+  count     = var.enable_apns ? 1 : 0
+  secret_id = var.apns_signing_key_secret
+}
+
 module "storage" {
   source = "./modules/storage"
 
@@ -68,7 +75,7 @@ module "storage" {
   documents_bucket_name = local.documents_bucket_name
 
   enable_apns         = var.enable_apns
-  apns_signing_key    = var.apns_signing_key
+  apns_signing_key    = var.enable_apns ? data.aws_secretsmanager_secret_version.apns_signing_key[0].secret_string : ""
   apns_signing_key_id = var.apns_signing_key_id
   apns_team_id        = var.apns_team_id
   apns_bundle_id      = var.apns_bundle_id

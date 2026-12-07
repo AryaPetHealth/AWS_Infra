@@ -74,40 +74,39 @@ variable "cognito_logout_urls" {
 }
 
 # --- SNS / APNs push ---
-# Deferred until a real APNs signing key exists; flip enable_apns to true
-# once you have one.
+# Push alerts to the iOS app (walks with a walker). SNS holds the Apple key and
+# signs the pushes; the app server only publishes to SNS and never sees the key.
+# The .p8 key itself lives in Secrets Manager (apns_signing_key_secret), never in
+# this repo or a tfvars file.
 
 variable "enable_apns" {
-  description = "Set true once a real APNs token-signing key is supplied below"
+  description = "Create the SNS Apple push app (needs the key in Secrets Manager first)"
   type        = bool
-  default     = false
+  default     = true
 }
 
-variable "apns_signing_key" {
-  description = "Contents of the APNs .p8 token-signing key (token-based auth)"
+variable "apns_signing_key_secret" {
+  description = "Secrets Manager secret (name or ARN) holding the APNs .p8 token-signing key, as plain text"
   type        = string
-  sensitive   = true
-  default     = ""
+  default     = "arya/apns-signing-key"
 }
 
 variable "apns_signing_key_id" {
-  description = "Key ID for the APNs token-signing key"
+  description = "Key ID of the APNs token-signing key (Apple Developer > Keys)"
   type        = string
-  sensitive   = true
-  default     = ""
+  default     = "4CZJ3T87XV"
 }
 
 variable "apns_team_id" {
   description = "Apple Developer Team ID (APNs)"
   type        = string
-  sensitive   = true
-  default     = ""
+  default     = "9N5AAYZ3D6"
 }
 
 variable "apns_bundle_id" {
   description = "iOS app bundle identifier registered for push notifications"
   type        = string
-  default     = ""
+  default     = "in.aryapet.horizon.dev"
 }
 
 variable "apns_sandbox" {

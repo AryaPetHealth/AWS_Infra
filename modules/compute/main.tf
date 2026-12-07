@@ -68,7 +68,7 @@ resource "aws_iam_role_policy" "app_permissions" {
       {
         Sid      = "ApnsPush"
         Effect   = "Allow"
-        Action   = ["sns:CreatePlatformEndpoint", "sns:Publish", "sns:GetEndpointAttributes", "sns:SetEndpointAttributes"]
+        Action   = ["sns:CreatePlatformEndpoint", "sns:Publish", "sns:GetEndpointAttributes", "sns:SetEndpointAttributes", "sns:DeleteEndpoint"]
         Resource = "*"
       },
       {
