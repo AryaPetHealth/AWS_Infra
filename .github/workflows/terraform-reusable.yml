@@ -33,10 +33,10 @@ env:
   # COGNITO_CALLBACK_URLS/COGNITO_LOGOUT_URLS repo variables as JSON arrays
   # (e.g. ["arya://callback"]) and map them here as TF_VAR_ envs; an empty
   # value breaks Terraform's HCL parsing for list-typed variables.
-  TF_VAR_apns_signing_key: ${{ secrets.APNS_SIGNING_KEY }}
-  TF_VAR_apns_signing_key_id: ${{ secrets.APNS_SIGNING_KEY_ID }}
-  TF_VAR_apns_team_id: ${{ vars.APNS_TEAM_ID }}
-  TF_VAR_apns_bundle_id: ${{ vars.APNS_BUNDLE_ID }}
+  # APNs push: nothing to set here. The .p8 key is read from Secrets Manager
+  # (arya/apns-signing-key) and the key ID, team ID and bundle ID are defaults
+  # in variables.tf. Don't map empty repo secrets/vars to TF_VAR_apns_*: an
+  # empty env value overrides the default, and SNS then rejects the key.
   # documents_bucket_name is left unset — Terraform auto-generates a
   # globally-unique name from the account ID.
 
