@@ -170,3 +170,11 @@ variable "documents_bucket_name" {
   type        = string
   default     = ""
 }
+
+# --- Monitoring ---
+
+variable "alert_email" {
+  description = "Email for CloudWatch alarms (AWS sends a confirmation link first). Empty: alarms only show in the console."
+  type        = string
+  default     = ""
+}

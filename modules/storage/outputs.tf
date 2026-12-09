@@ -21,3 +21,15 @@ output "processing_dlq_arn" {
 output "apns_platform_application_arn" {
   value = var.enable_apns ? aws_sns_platform_application.apns[0].arn : ""
 }
+
+output "processing_queue_name" {
+  value = aws_sqs_queue.processing.name
+}
+
+output "processing_dlq_name" {
+  value = aws_sqs_queue.processing_dlq.name
+}
+
+output "apns_platform_application_name" {
+  value = var.enable_apns ? aws_sns_platform_application.apns[0].name : ""
+}

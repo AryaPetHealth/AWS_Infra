@@ -13,3 +13,7 @@ output "db_name" {
 output "secret_arn" {
   value = aws_secretsmanager_secret.db.arn
 }
+
+output "instance_id" {
+  value = aws_db_instance.this.identifier
+}

@@ -40,3 +40,9 @@ variable "environment_variables" {
   type        = map(string)
   default     = {}
 }
+
+variable "log_retention_days" {
+  description = "How long CloudWatch keeps the server's logs."
+  type        = number
+  default     = 30
+}

@@ -30,6 +30,14 @@ resource "aws_iam_role_policy_attachment" "eb_web_tier" {
   policy_arn = "arn:aws:iam::aws:policy/AWSElasticBeanstalkWebTier"
 }
 
+# Session Manager: a shell on the instance from the AWS console, with no SSH key
+# or open port. Without it the SSM agent on the instance logs an access error
+# every half hour.
+resource "aws_iam_role_policy_attachment" "ssm" {
+  role       = aws_iam_role.eb_ec2.name
+  policy_arn = "arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore"
+}
+
 resource "aws_iam_role_policy" "app_permissions" {
   name = "${var.project_name}-ebstalk-${var.environment}-policy"
   role = aws_iam_role.eb_ec2.id
@@ -165,6 +173,46 @@ resource "aws_elastic_beanstalk_environment" "this" {
     namespace = "aws:elasticbeanstalk:command"
     name      = "Timeout"
     value     = "1800"
+  }
+
+  # Logs to CloudWatch: nginx, the app's output and EB's own, kept after the
+  # instance is replaced. Was switched off by hand at some point, which lost the
+  # logs from Aug to Dec 2026; set here so it stays on.
+  setting {
+    namespace = "aws:elasticbeanstalk:cloudwatch:logs"
+    name      = "StreamLogs"
+    value     = "true"
+  }
+
+  setting {
+    namespace = "aws:elasticbeanstalk:cloudwatch:logs"
+    name      = "RetentionInDays"
+    value     = tostring(var.log_retention_days)
+  }
+
+  setting {
+    namespace = "aws:elasticbeanstalk:cloudwatch:logs"
+    name      = "DeleteOnTerminate"
+    value     = "false"
+  }
+
+  # Health changes (Ok -> Degraded and why), as a log in CloudWatch too.
+  setting {
+    namespace = "aws:elasticbeanstalk:cloudwatch:logs:health"
+    name      = "HealthStreamingEnabled"
+    value     = "true"
+  }
+
+  setting {
+    namespace = "aws:elasticbeanstalk:cloudwatch:logs:health"
+    name      = "RetentionInDays"
+    value     = tostring(var.log_retention_days)
+  }
+
+  setting {
+    namespace = "aws:elasticbeanstalk:healthreporting:system"
+    name      = "SystemType"
+    value     = "enhanced"
   }
 
   dynamic "setting" {

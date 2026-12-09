@@ -131,3 +131,26 @@ module "cdn" {
   environment   = var.environment
   origin_domain = module.compute.environment_cname
 }
+
+module "monitoring" {
+  source = "./modules/monitoring"
+
+  project_name = var.project_name
+  environment  = var.environment
+  aws_region   = var.aws_region
+  alert_email  = var.alert_email
+
+  eb_environment_name  = module.compute.environment_name
+  eb_autoscaling_group = module.compute.autoscaling_group
+
+  db_instance_id          = module.database.instance_id
+  db_allocated_storage_gb = var.db_allocated_storage
+
+  processing_queue_name = module.storage.processing_queue_name
+  processing_dlq_name   = module.storage.processing_dlq_name
+  apns_application_name = module.storage.apns_platform_application_name
+
+  cloudfront_distribution_id = module.cdn.distribution_id
+  cognito_user_pool_id       = module.cognito.user_pool_id
+  cognito_client_id          = module.cognito.user_pool_client_id
+}

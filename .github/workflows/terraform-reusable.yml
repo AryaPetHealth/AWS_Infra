@@ -28,6 +28,9 @@ env:
   TF_VAR_apple_team_id: ${{ vars.APPLE_TEAM_ID }}
   TF_VAR_apple_key_id: ${{ vars.APPLE_KEY_ID }}
   TF_VAR_apple_private_key: ${{ secrets.APPLE_PRIVATE_KEY }}
+  # Where CloudWatch alarms are emailed: repo Settings → Variables → ALERT_EMAIL.
+  # Unset is fine (empty = no email, alarms still show in the console).
+  TF_VAR_alert_email: ${{ vars.ALERT_EMAIL }}
   # cognito_callback_urls/cognito_logout_urls are list(string) — leave unset
   # here and let the Terraform defaults apply. If you need custom URLs, add
   # COGNITO_CALLBACK_URLS/COGNITO_LOGOUT_URLS repo variables as JSON arrays

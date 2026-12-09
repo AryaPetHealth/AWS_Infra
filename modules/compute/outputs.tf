@@ -16,3 +16,8 @@ output "environment_name" {
 output "environment_cname" {
   value = aws_elastic_beanstalk_environment.this.cname
 }
+
+output "autoscaling_group" {
+  description = "The single instance's Auto Scaling group (EB makes one per environment)."
+  value       = one(aws_elastic_beanstalk_environment.this.autoscaling_groups)
+}

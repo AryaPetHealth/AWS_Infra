@@ -43,3 +43,7 @@ output "api_https_url" {
   description = "The API over HTTPS (CloudFront). Use this as the app's apiBaseUrl."
   value       = module.cdn.https_url
 }
+
+output "monitoring_dashboard_url" {
+  value = module.monitoring.dashboard_url
+}
